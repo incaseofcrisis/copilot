@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "070e577e-03c9-4b7d-81bd-c8e9392f65c8",
+  "developer": {
+    "name": "RockDove Solutions, Inc.",
+    "websiteUrl": "https://www.incaseofcrisis.ai/",
+    "privacyUrl": "https://www.incaseofcrisis.ai/privacy",
+    "termsOfUseUrl": "https://www.rockdovesolutions.com/terms-of-use/",
+    "contactInfo": {
+      "defaultSupport": {
+        "userEmailsForChatSupport": [
+          "sysadmin@rockdovesolutions.com"
+        ],
+        "emailsForEmailSupport": [
+          "sysadmin@rockdovesolutions.com"
+        ]
+      }
+    }
+  },
+  "name": {
+    "short": "In Case of Crisis MCP",
+    "full": "In Case of Crisis MCP - Approved Emergency Protocols"
+  },
+  "description": {
+    "short": "Your approved emergency protocols, verbatim, inside Microsoft 365 Copilot.",
+    "full": "In Case of Crisis MCP connects Microsoft 365 Copilot, Copilot Studio agents, and Azure AI Foundry to your organization's own approved crisis, emergency, and incident-response protocols in In Case of Crisis by RockDove Solutions.\n\nWhen an employee asks about a workplace safety situation - a fire, severe weather, a medical emergency, a security threat, an evacuation, or a lockdown - the agent searches your organization's protocol catalog and returns the matching protocol verbatim, with its source citation and escalation contacts. It does not improvise or paraphrase safety-critical steps.\n\nTools:\n- list_crisis_protocols: search or browse your organization's approved protocols, plans, playbooks, and preparedness guidance.\n- get_crisis_protocol: fetch one protocol's exact guidance and citation.\n- show_crisis_protocol_list: present several matching protocols so the user can choose.\n\nProtocol sources include your organization's own custom plans and ICC Sponsored Protocols curated from federal sources such as CISA, FEMA, Ready.gov, OSHA, and NIST.\n\nRequirements: an active In Case of Crisis subscription with your organization's protocols loaded. Each user signs in with their own In Case of Crisis account (OAuth 2.0); the connector only returns protocols that user's organization is entitled to see. All tools are read-only.\n\nImportant: In Case of Crisis MCP is a protocol lookup assistant, not an emergency dispatch service. In immediate danger, contact local emergency services."
+  },
+  "icons": {
+    "color": "Color.png",
+    "outline": "Outline.png"
+  },
+  "accentColor": "#203864",
+  "agentConnectors": [
+    {
+      "id": "in-case-of-crisis-protocols",
+      "displayName": "In Case of Crisis MCP",
+      "description": "Read-only access to the signed-in user's organization's approved crisis, emergency, and incident-response protocols in In Case of Crisis. Use when a user describes an active or imminent workplace physical-safety situation (fire, severe weather, medical emergency, security threat, evacuation, lockdown) or asks for the organization's crisis plan, emergency protocol, safety plan, or incident response procedure. Always call protocols__list_crisis_protocols first; return protocol content verbatim with its citation. Not for IT outages, PR issues, or personal difficulties.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://mcpgateway.incaseofcrisis.com/mcp",
+          "mcpToolDescription": {
+            "file": "mcptools.json"
+          },
+          "authorization": {
+            "type": "AzureKeyVault",
+            "referenceId": "{{KEYVAULT_URI}}"
+          }
+        }
+      }
+    }
+  ]
+}
