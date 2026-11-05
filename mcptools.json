@@ -54,31 +54,6 @@
           }
         }
       }
-    },
-    {
-      "name": "protocols__show_crisis_protocol_list",
-      "description": "[Protocols] Render this organisation's matched protocols as an interactive card the\nuser inspects and picks from; their choice returns to you as a follow-up\nmessage.\n\nCall it SECOND, only after `list_crisis_protocols` returned two or more\noptions — either a browse (\"show me all our plans\") or a situation where no\nsingle option clearly fits. For one clear match, skip this and call\n`get_crisis_protocol`. Never call it first: it hands you no protocol data.\n\nPass `query` and `protocol_type` VERBATIM as given to\n`list_crisis_protocols` — the card re-runs that same deterministic match\nitself, so paraphrasing renders a DIFFERENT set. Do not also list the\noptions in prose; you already have them.",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "query": {
-            "anyOf": [{ "type": "string" }, { "type": "null" }],
-            "default": null,
-            "description": "str | None — the SAME string passed to list_crisis_protocols;\nNone (the default) for a browse of the whole plan."
-          },
-          "protocol_type": {
-            "anyOf": [{ "type": "string" }, { "type": "null" }],
-            "default": null,
-            "description": "str | None — the SAME filter: \"All\" (the default when\nomitted), \"Custom\" or \"Sponsored\"."
-          },
-          "model": {
-            "anyOf": [{ "type": "string" }, { "type": "null" }],
-            "default": null,
-            "description": "str | None — your own model id, e.g. \"claude-opus-5\". Audit\nmetadata only; never changes the answer. Omit rather than guess.\nDefault None."
-          }
-        }
-      }
     }
   ]
 }

@@ -94,7 +94,6 @@ After your admin deploys the app, ask Copilot about a workplace safety situation
 
 ## Known issues and limitations
 
-- **Interactive picker card.** `show_crisis_protocol_list` returns an interactive selection card. Hosts that can't render it may show plain text, or nothing at all. If that happens, the agent should list the options from `list_crisis_protocols` and ask the user to pick one, then call `get_crisis_protocol`.
 - **Narrow scope by design.** The connector covers workplace physical-safety situations: fire, weather, medical, security, evacuation, lockdown, and similar. It isn't meant for IT outages, PR incidents, or personal difficulties, and it can return no match for those.
 - **No match means no answer.** If no protocol fits, the connector says so. It doesn't substitute general knowledge. Agents shouldn't fill the gap with generated safety advice.
 - **Exact names.** `get_crisis_protocol` needs an exact `name` (and preferably the `event_id`) from a prior `list_crisis_protocols` result. Guessed titles are rejected.
