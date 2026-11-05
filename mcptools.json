@@ -27,7 +27,7 @@
     },
     {
       "name": "protocols__get_crisis_protocol",
-      "description": "[Protocols] Fetch ONE protocol's verbatim guidance and citation from this\norganisation's plan.\n\nCall it after `list_crisis_protocols` returns an option that fits the\nsituation, or after the user picks one from the card. Never call it with a\nguessed title — `name` must be an option's exact `name`.",
+      "description": "[Protocols] Fetch ONE protocol's verbatim guidance and citation from this\norganisation's plan.\n\nCall it after `list_crisis_protocols` returns an option that fits the\nsituation, or after the user picks one from the returned options. Never call it with a\nguessed title — `name` must be an option's exact `name`.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
