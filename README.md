@@ -1,4 +1,4 @@
-<h1 align="center"><img src="./assets/in-case-of-crisis-logo.png" width="32" align="absmiddle"> In Case of Crisis — Microsoft Copilot Connector</h1>
+<h1 align="center"><img src="./assets/in-case-of-crisis-logo.png" width="32" align="absmiddle"> In Case of Crisis — Microsoft Copilot Agent</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-1.0.0-203864" alt="version 1.0.0">
