@@ -52,7 +52,6 @@ All operations are **read-only**. None of them create, change, or delete data.
 |---|---|---|
 | `protocols__list_crisis_protocols` | Search or browse the organization's approved protocols, plans, playbooks, and preparedness guidance. Always called first. | `query` (the situation in the user's words; omit to browse), `protocol_type` (`All`, `Custom`, or `Sponsored`) |
 | `protocols__get_crisis_protocol` | Return one protocol's verbatim guidance, citation, and escalation contacts. | `name` (an exact name from the list results), `event_id` (preferred, authoritative), `asked` (the user's original wording) |
-| `protocols__show_crisis_protocol_list` | Show several matching protocols so the user can choose one. | `query` and `protocol_type`, passed exactly as they were given to `list_crisis_protocols` |
 
 Protocol sources:
 
