@@ -1,0 +1,84 @@
+{
+  "tools": [
+    {
+      "name": "protocols__list_crisis_protocols",
+      "description": "[Protocols] Search or browse this organisation's OWN approved crisis, emergency and\nincident-response material — its protocols, plans, playbooks, procedures and\npreparedness guidance. ALWAYS CALL THIS FIRST, before answering from general\nknowledge: it is the only tool that returns the matched list to you.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "default": null,
+            "description": "str | None — the situation in the user's own words. Omit\n(default None) to browse the whole catalogue."
+          },
+          "protocol_type": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "default": null,
+            "description": "str | None — provenance filter, case-insensitive:\n\"All\" (the default when omitted), \"Custom\" (the org's own plans) or\n\"Sponsored\" (ICC-curated, carry a citation). Set it only when the\nuser names a type."
+          },
+          "model": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "default": null,
+            "description": "str | None — your own model id, e.g. \"claude-opus-5\". Audit\nmetadata only; never changes the answer. Omit rather than guess.\nDefault None."
+          }
+        }
+      }
+    },
+    {
+      "name": "protocols__get_crisis_protocol",
+      "description": "[Protocols] Fetch ONE protocol's verbatim guidance and citation from this\norganisation's plan.\n\nCall it after `list_crisis_protocols` returns an option that fits the\nsituation, or after the user picks one from the card. Never call it with a\nguessed title — `name` must be an option's exact `name`.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "str — the exact `name` of a list_crisis_protocols option\n(required)."
+          },
+          "event_id": {
+            "anyOf": [{ "type": "string" }, { "type": "integer" }, { "type": "null" }],
+            "default": null,
+            "description": "str | int — that option's `event_id`, as an int or its\nstring form. This is the SOURCE OF TRUTH for which protocol to\nfetch: when given, the protocol is fetched by id alone and `name`\nis ignored for resolution, so pass it whenever you have it (two\nplans can carry a protocol under the same name, and only the id\ntargets the right one). A non-integer value is rejected. Default\nNone, in which case resolution falls back to `name`."
+          },
+          "asked": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "default": null,
+            "description": "str | None — the user's original words, so the life-safety\npre-empt tests what was actually asked. Defaults to `name`."
+          },
+          "model": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "default": null,
+            "description": "str | None — your own model id, e.g. \"claude-opus-5\". Audit\nmetadata only; never changes the answer. Omit rather than guess.\nDefault None."
+          }
+        }
+      }
+    },
+    {
+      "name": "protocols__show_crisis_protocol_list",
+      "description": "[Protocols] Render this organisation's matched protocols as an interactive card the\nuser inspects and picks from; their choice returns to you as a follow-up\nmessage.\n\nCall it SECOND, only after `list_crisis_protocols` returned two or more\noptions — either a browse (\"show me all our plans\") or a situation where no\nsingle option clearly fits. For one clear match, skip this and call\n`get_crisis_protocol`. Never call it first: it hands you no protocol data.\n\nPass `query` and `protocol_type` VERBATIM as given to\n`list_crisis_protocols` — the card re-runs that same deterministic match\nitself, so paraphrasing renders a DIFFERENT set. Do not also list the\noptions in prose; you already have them.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "default": null,
+            "description": "str | None — the SAME string passed to list_crisis_protocols;\nNone (the default) for a browse of the whole plan."
+          },
+          "protocol_type": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "default": null,
+            "description": "str | None — the SAME filter: \"All\" (the default when\nomitted), \"Custom\" or \"Sponsored\"."
+          },
+          "model": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "default": null,
+            "description": "str | None — your own model id, e.g. \"claude-opus-5\". Audit\nmetadata only; never changes the answer. Omit rather than guess.\nDefault None."
+          }
+        }
+      }
+    }
+  ]
+}
