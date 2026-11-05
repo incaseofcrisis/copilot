@@ -1,4 +1,34 @@
-# In Case of Crisis MCP
+<h1 align="center"><img src="./assets/in-case-of-crisis-logo.png" width="32" align="absmiddle"> In Case of Crisis — Microsoft Copilot Connector</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-1.0.0-203864" alt="version 1.0.0">
+  <img src="https://img.shields.io/badge/platform-Microsoft%20365%20Copilot%20%7C%20Copilot%20Studio%20%7C%20Azure%20AI%20Foundry-3E91C5" alt="Microsoft 365 Copilot | Copilot Studio | Azure AI Foundry">
+  <img src="https://img.shields.io/badge/status-active-27AE60" alt="status active">
+</p>
+
+<p align="center"><img src="./assets/rockdove-logo.png" width="18" align="absmiddle"> <em>Built by RockDove Solutions</em></p>
+
+---
+
+<h2 align="center">Skool Community</h2>
+
+<p align="center"><strong>New to In Case of Crisis AI? Start here.</strong></p>
+
+<p align="center">
+  Your step-by-step guide to adding In Case of Crisis to Microsoft Copilot.<br>
+  Follow it after you sign up.
+</p>
+
+<p align="center">
+  <a href="./docs/icc-mcp-connector-install-guide-copilot-v2.0.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%84%20Open%20the%20Install%20Guide-PDF%20v2.0-203864?style=for-the-badge" alt="Open the Install Guide, PDF v2.0"></a>
+</p>
+
+<p align="center"><sub>Prefer to follow along on this page? Jump to <a href="#getting-started">Getting started</a>.</sub></p>
+
+---
+
+> *The rest of this page is reference material for the connector.
+> If you just signed up, the install guide above is all you need.*
 
 In Case of Crisis MCP puts your organization's approved crisis, emergency, and incident-response protocols inside Microsoft 365 Copilot, Copilot Studio agents, and Azure AI Foundry. When an employee describes a workplace safety situation, the agent pulls the matching protocol from your In Case of Crisis account and returns it verbatim, with its citation. It doesn't improvise or paraphrase safety-critical steps.
 
