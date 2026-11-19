@@ -46,12 +46,17 @@ RockDove Solutions, Inc. ([incaseofcrisis.ai](https://www.incaseofcrisis.ai/), [
 
 ## Supported operations
 
-All operations are **read-only**. None of them create, change, or delete data.
+No operation creates, changes, or deletes protocols or reports. The `protocols__*` tools only read. `incidentreports__start_incident_report` returns a short-lived link, and the user submits the report on that form page. `switch_organization` changes which of the user's organizations is active for later calls.
 
 | Tool | Purpose | Key inputs |
 |---|---|---|
 | `protocols__list_crisis_protocols` | Search or browse the organization's approved protocols, plans, playbooks, and preparedness guidance. Always called first. | `query` (the situation in the user's words; omit to browse), `protocol_type` (`All`, `Custom`, or `Sponsored`) |
 | `protocols__get_crisis_protocol` | Return one protocol's verbatim guidance, citation, and escalation contacts. | `name` (an exact name from the list results), `event_id` (preferred, authoritative), `asked` (the user's original wording) |
+| `incidentreports__list_incident_report_forms` | List the forms available for filing a new incident report. | none |
+| `incidentreports__start_incident_report` | Return a link to one form, valid for about 5 minutes. The user completes and submits the report on that form page. | `event_id` (required, from the forms list) |
+| `incidentreports__get_submitted_incident_reports` | List the user's most recent submitted reports, or return one in full. | `incident_id` (optional), `max_return` (1 to 50, default 10), `include_report_html` (optional, with `incident_id`) |
+| `list_organizations` | List the organizations the user belongs to and which one is active. | none |
+| `switch_organization` | Make another of the user's organizations active, so every tool answers from that organization. Call it only when the user asks. | `org_id` (required, from `list_organizations`) |
 
 Protocol sources:
 
@@ -71,7 +76,7 @@ The connector uses **OAuth 2.0 (authorization code)** with per-user delegated si
 
 1. Open your agent and go to **Tools > Add a tool > Model Context Protocol**.
 2. Select **In Case of Crisis MCP** and create a connection by signing in with your In Case of Crisis account.
-3. Recommended agent instruction: *"When a user describes a workplace safety situation or asks for our emergency, crisis, safety, or incident-response plan, call list_crisis_protocols first and answer only from the protocol returned. Relay the steps verbatim with the citation."*
+3. Recommended agent instruction: *"When a user describes a workplace safety situation or asks for our emergency, crisis, safety, or incident-response plan, call list_crisis_protocols first and answer only from the protocol returned. Relay the steps verbatim with the citation. When a user wants to file an incident report, call list_incident_report_forms, ask which form if several fit, then call start_incident_report and give the user the link; never say a report was filed. Use get_submitted_incident_reports only to show reports the user already submitted. Call list_organizations or switch_organization only when the user asks which organization is active or wants to change it."*
 4. Test it with prompts like the ones below.
 
 ### Microsoft 365 Copilot
@@ -84,11 +89,14 @@ After your admin deploys the app, ask Copilot about a workplace safety situation
 - "What's our severe weather protocol?"
 - "Walk me through our lockdown plan."
 - "Show me all of our emergency plans."
+- "I need to file an incident report."
+- "Show the incident reports I submitted."
+- "Which organization am I in?"
 
 ## Data handling
 
 - **Sent to In Case of Crisis:** the user's situation text, the tool parameters, and the user's identity from the OAuth token. That's all the service needs to find and return the protocol.
-- **Returned:** protocol text, the citation, and escalation contacts from your organization's plan.
+- **Returned:** protocol text, the citation, and escalation contacts from your organization's plan, plus incident report form links and the user's submitted reports when asked.
 - **Logged:** every request is recorded for audit (principal, tool, inputs, timestamp, server version, outcome) and kept for 365 days. See the [privacy policy](https://www.incaseofcrisis.ai/privacy).
 - **Not used for:** model training, profiling, or automated decisions about individuals.
 
