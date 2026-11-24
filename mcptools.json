@@ -2,150 +2,224 @@
   "tools": [
     {
       "name": "protocols__list_crisis_protocols",
-      "description": "[Protocols] Search or browse this organisation's OWN approved crisis, emergency and\nincident-response material — its protocols, plans, playbooks, procedures and\npreparedness guidance. ALWAYS CALL THIS FIRST, before answering from general\nknowledge: it is the only tool that returns the matched list to you.",
+      "description": "[Protocols] Crisis/emergency/incident protocol/procedure search. Returns\nmatched protocols, playbooks, preparedness plans from this\norganisation's approved material.\n\nEach returned option carries the `event_id` that get_crisis_protocol\naccepts.",
       "inputSchema": {
-        "type": "object",
         "additionalProperties": false,
         "properties": {
-          "query": {
-            "anyOf": [{ "type": "string" }, { "type": "null" }],
-            "default": null,
-            "description": "str | None — the situation in the user's own words. Omit\n(default None) to browse the whole catalogue."
-          },
-          "protocol_type": {
-            "anyOf": [{ "type": "string" }, { "type": "null" }],
-            "default": null,
-            "description": "str | None — provenance filter, case-insensitive:\n\"All\" (the default when omitted), \"Custom\" (the org's own plans) or\n\"Sponsored\" (ICC-curated, carry a citation). Set it only when the\nuser names a type."
-          },
           "model": {
-            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "default": null,
             "description": "str | None — your own model id, e.g. \"claude-opus-5\". Audit\nmetadata only; never changes the answer. Omit rather than guess.\nDefault None."
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "str | None — the situation in the user's own words. Omit\n(default None) to browse the whole catalogue."
           }
-        }
+        },
+        "type": "object"
       }
     },
     {
       "name": "protocols__get_crisis_protocol",
-      "description": "[Protocols] Fetch ONE protocol's verbatim guidance and citation from this\norganisation's plan.\n\nCall it after `list_crisis_protocols` returns an option that fits the\nsituation, or after the user picks one from the returned options. Never call it with a\nguessed title — `name` must be an option's exact `name`.",
+      "description": "[Protocols] Crisis/emergency/incident protocol detail: procedure verbatim\ntext, escalation contacts, citation from this organisation's plan.\n\nFetches one protocol by the `event_id` of a list_crisis_protocols\noption.",
       "inputSchema": {
-        "type": "object",
         "additionalProperties": false,
-        "required": ["name"],
         "properties": {
-          "name": {
-            "type": "string",
-            "description": "str — the exact `name` of a list_crisis_protocols option\n(required)."
-          },
-          "event_id": {
-            "anyOf": [{ "type": "string" }, { "type": "integer" }, { "type": "null" }],
-            "default": null,
-            "description": "str | int — that option's `event_id`, as an int or its\nstring form. This is the SOURCE OF TRUTH for which protocol to\nfetch: when given, the protocol is fetched by id alone and `name`\nis ignored for resolution, so pass it whenever you have it (two\nplans can carry a protocol under the same name, and only the id\ntargets the right one). A non-integer value is rejected. Default\nNone, in which case resolution falls back to `name`."
-          },
           "asked": {
-            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "default": null,
             "description": "str | None — the user's original words, so the life-safety\npre-empt tests what was actually asked. Defaults to `name`."
           },
+          "event_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "str | int — the `event_id` of a list_crisis_protocols\noption, as an int or its string form (required). The protocol\nis fetched by this id alone; two plans can share a name, and\nonly the id targets the right one. A missing or non-integer\nvalue is rejected."
+          },
           "model": {
-            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "default": null,
             "description": "str | None — your own model id, e.g. \"claude-opus-5\". Audit\nmetadata only; never changes the answer. Omit rather than guess.\nDefault None."
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "str | None — that option's `name`. Informational only; never\nused to pick the protocol. Default None."
           }
-        }
+        },
+        "required": [
+          "event_id"
+        ],
+        "type": "object"
       }
     },
     {
       "name": "incidentreports__list_incident_report_forms",
       "description": "[Incident reports] List forms for filing a new incident report.\n\nFor reporting, logging or filing a new incident. Reports the user\nalready filed come from get_submitted_incident_reports. Each form's\nevent_id goes to start_incident_report.",
       "inputSchema": {
-        "type": "object",
         "additionalProperties": false,
         "properties": {
           "model": {
-            "anyOf": [{ "type": "string", "maxLength": 200 }, { "type": "null" }],
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "default": null,
             "description": "The id of the model making this call, as the model knows it. Recorded in the audit log only; the result is the same with or without it. A guessed value is worse than none."
           }
-        }
+        },
+        "type": "object"
       }
     },
     {
       "name": "incidentreports__start_incident_report",
       "description": "[Incident reports] Get a link to file a new incident report on a form.\n\nTakes an event_id from list_incident_report_forms. The link works for 5\nminutes and takes any number of submissions. It is not tied to any\nreport; get_submitted_incident_reports shows what was filed.",
       "inputSchema": {
-        "type": "object",
         "additionalProperties": false,
         "properties": {
           "event_id": {
-            "type": "integer",
-            "minimum": 1,
+            "description": "The form's event_id, from list_incident_report_forms.",
             "maximum": 2147483647,
-            "description": "The form's event_id, from list_incident_report_forms."
+            "minimum": 1,
+            "type": "integer"
           },
           "model": {
-            "anyOf": [{ "type": "string", "maxLength": 200 }, { "type": "null" }],
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "default": null,
             "description": "The id of the model making this call, as the model knows it. Recorded in the audit log only; the result is the same with or without it. A guessed value is worse than none."
           }
         },
-        "required": ["event_id"]
+        "required": [
+          "event_id"
+        ],
+        "type": "object"
       }
     },
     {
       "name": "incidentreports__get_submitted_incident_reports",
       "description": "[Incident reports] Get incident reports the user has already submitted.\n\nWithout incident_id: their most recent reports, newest first. With\nincident_id: that one report in full. One report can hold several\nsubmissions made within a minute of its first. Filing a new report\nstarts from list_incident_report_forms.",
       "inputSchema": {
-        "type": "object",
         "additionalProperties": false,
         "properties": {
           "incident_id": {
-            "anyOf": [{ "type": "integer", "minimum": 1, "maximum": 2147483647 }, { "type": "null" }],
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "default": null,
             "description": "A submitted report's incident_id, from an earlier listing. Given: that one report in full. Left out: the most recent reports."
           },
-          "max_return": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 50,
-            "default": 10,
-            "description": "How many recent reports to list. Used only when incident_id is left out."
-          },
           "include_report_html": {
-            "type": "boolean",
             "default": false,
-            "description": "Include the organisation's formatted report page (report_html), cleaned of scripts, styles, images and unsafe links. Used only with incident_id."
+            "description": "Include the organisation's formatted report page (report_html), cleaned of scripts, styles, images and unsafe links. Used only with incident_id.",
+            "type": "boolean"
+          },
+          "max_return": {
+            "default": 10,
+            "description": "How many recent reports to list. Used only when incident_id is left out.",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
           },
           "model": {
-            "anyOf": [{ "type": "string", "maxLength": 200 }, { "type": "null" }],
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "default": null,
             "description": "The id of the model making this call, as the model knows it. Recorded in the audit log only; the result is the same with or without it. A guessed value is worse than none."
           }
-        }
+        },
+        "type": "object"
       }
     },
     {
       "name": "list_organizations",
       "description": "List the organizations the user belongs to and which one is active. Use when the user asks which organization they are in, or wants to change organization.",
       "inputSchema": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {}
+        "properties": {},
+        "type": "object"
       }
     },
     {
       "name": "switch_organization",
       "description": "Make another of the user's organizations active, so every tool answers from that organization's data. Only call this when the user asks to change organization; take org_id from list_organizations.",
       "inputSchema": {
-        "type": "object",
-        "additionalProperties": false,
         "properties": {
           "org_id": {
-            "type": "string",
-            "description": "An org_id from list_organizations."
+            "description": "An org_id from list_organizations.",
+            "type": "string"
           }
         },
-        "required": ["org_id"]
+        "required": [
+          "org_id"
+        ],
+        "type": "object"
       }
     }
   ]

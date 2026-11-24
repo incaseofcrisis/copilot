@@ -1,7 +1,7 @@
 <h1 align="center"><img src="./assets/in-case-of-crisis-logo.png" width="32" align="absmiddle"> In Case of Crisis — Microsoft Copilot Agent</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-203864" alt="version 1.0.0">
+  <img src="https://img.shields.io/badge/version-1.2.2-203864" alt="version 1.2.2">
   <img src="https://img.shields.io/badge/platform-Microsoft%20365%20Copilot%20%7C%20Copilot%20Studio%20%7C%20Azure%20AI%20Foundry-3E91C5" alt="Microsoft 365 Copilot | Copilot Studio | Azure AI Foundry">
   <img src="https://img.shields.io/badge/status-active-27AE60" alt="status active">
 </p>
