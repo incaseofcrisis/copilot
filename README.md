@@ -1,4 +1,4 @@
-<h1 align="center"><img src="./assets/in-case-of-crisis-logo.png" width="32" align="absmiddle"> In Case of Crisis — Microsoft Copilot Agent</h1>
+<h1 align="center"><img src="./assets/in-case-of-crisis-logo.png" width="32" align="absmiddle"> In Case of Crisis — Microsoft 365 Copilot Plugin</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-1.2.2-203864" alt="version 1.2.2">
@@ -68,7 +68,7 @@ Protocol sources:
 The connector uses **OAuth 2.0 (authorization code)** with per-user delegated sign-in. The first time a user invokes a tool, they're asked to sign in to In Case of Crisis and grant consent. After that, tokens refresh on their own.
 
 - Each user only sees the protocols their own organization is entitled to. Access is enforced server-side for every request.
-- No shared API keys are used, and no credentials are stored in this package. Microsoft reads the OAuth client configuration from the publisher's Azure Key Vault.
+- No shared API keys are used, and no credentials are stored in this package. The plugin uses Dynamic Client Registration (DCR) against the In Case of Crisis authorization server, so the manifest carries no `authorization` block.
 
 ## Getting started
 
@@ -122,7 +122,7 @@ No. It retrieves approved protocols. Any decision stays with the people followin
 
 ## Support
 
-- Email: sysadmin@rockdovesolutions.com
+- Email: support@incaseofcrisis.com
 - Product site: <https://www.incaseofcrisis.ai/>
 - Privacy: <https://www.incaseofcrisis.ai/privacy>
-- Terms of use: <https://www.rockdovesolutions.com/terms-of-use/>
+- Terms of use: <https://www.incaseofcrisis.ai/terms>
