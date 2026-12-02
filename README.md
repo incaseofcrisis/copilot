@@ -46,7 +46,7 @@ RockDove Solutions, Inc. ([incaseofcrisis.ai](https://www.incaseofcrisis.ai/), [
 
 ## Supported operations
 
-No operation creates, changes, or deletes protocols or reports. The `protocols__*` tools only read. `incidentreports__start_incident_report` returns a short-lived link, and the user submits the report on that form page. `switch_organization` changes which of the user's organizations is active for later calls.
+No operation creates, changes, or deletes protocols. The `protocols__*` tools only read, as do the forms list, submitted-reports list, and `list_organizations`. `incidentreports__start_incident_report` returns a short-lived link, and the user submits the report on that form page. `switch_organization` changes which of the user's organizations is active for later calls.
 
 | Tool | Purpose | Key inputs |
 |---|---|---|
@@ -112,7 +112,7 @@ After your admin deploys the app, ask Copilot about a workplace safety situation
 ## FAQ
 
 **Does the connector change any data?**
-No. Every tool is read-only.
+Five tools only read. `incidentreports__start_incident_report` returns a short-lived link to an incident report form, and the user submits the report there. `switch_organization` changes which of the user's organizations is active for later calls, and only works for organizations the user belongs to. Neither changes protocols. Each is called only when the user asks, and Copilot asks permission before each tool call.
 
 **Can users see another organization's protocols?**
 No. Results are scoped to the signed-in user's organization by the server for every request.
