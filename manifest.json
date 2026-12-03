@@ -1,6 +1,6 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/teams/vDevPreview/MicrosoftTeams.schema.json",
-  "manifestVersion": "devPreview",
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
   "version": "1.2.2",
   "id": "${{TEAMS_APP_ID}}",
   "developer": {
@@ -15,7 +15,7 @@
   },
   "description": {
     "short": "Crisis protocols and incident reports from your In Case of Crisis organization.",
-    "full": "Retrieve the protocols your signed-in In Case of Crisis account is authorized to access within your organization. Search or browse available protocols across emergency, safety, cyber, operational and other topics; choose between matches; and retrieve the protocol text, escalation contacts and citations by ID. Also get a short-lived link to file an incident report on one of your organization's forms, review the incident reports you have submitted, and, when you ask, see or change which of your In Case of Crisis organizations is active. Access is enforced by In Case of Crisis. Requires an authorized In Case of Crisis account. The plugin does not create or modify protocols, send alerts or contact responders, and it does not fill in or submit incident reports for you. No organizational protocols are bundled."
+    "full": "Retrieve the protocols your signed-in In Case of Crisis account is authorized to access within your organization. Search or browse available protocols across emergency, safety, cyber, operational and other topics; choose between matches; and retrieve the protocol text, escalation contacts and citations by ID. Also get a short-lived link to file an incident report on one of your organization's forms, review the incident reports you have submitted, and, when you ask, see or change which of your In Case of Crisis organizations is active. Access is enforced by In Case of Crisis. In order to use this plugin, you must have an active In Case of Crisis account. New to In Case of Crisis? Start a 7-day trial at https://www.incaseofcrisis.ai/start, or contact us at https://www.incaseofcrisis.ai/contact. To get started, sign up, add the plugin in Microsoft 365 Copilot, and sign in when prompted. Help and support: support@incaseofcrisis.com. Limitations: the plugin returns only protocols your organization has approved and says so when none match. It does not create or modify protocols, send alerts or contact responders, and it does not fill in or submit incident reports for you. No organizational protocols are bundled. It is not available in GCC, GCC High, DoD or 21Vianet environments, and it is not an emergency dispatch service."
   },
   "icons": {
     "color": "color.png",
@@ -43,6 +43,10 @@
           "mcpServerUrl": "https://mcpgateway.incaseofcrisis.com/mcp",
           "mcpToolDescription": {
             "file": "mcptools.json"
+          },
+          "authorization": {
+            "type": "OAuthPluginVault",
+            "referenceId": "${{OAUTH_PLUGIN_VAULT_REFERENCE_ID}}"
           }
         }
       }
